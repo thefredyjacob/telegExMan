@@ -126,3 +126,14 @@ The selected `handy_tdlib` package is Android-only. Its published documentation 
 - Inspect Telegrive source before implementing corresponding Telegram behavior.
 - Keep this file current after every meaningful development step.
 - Keep commits small and buildable; work on `dev`, merge tested work into `main`.
+
+## Live development tracking
+
+- Detailed phase-by-phase execution checklist: [DEVELOPMENT_PLAN.md](./DEVELOPMENT_PLAN.md).
+- `context.md` is the concise handoff and architecture/status summary; `DEVELOPMENT_PLAN.md` is the detailed task ledger.
+- Update both documents whenever implementation, architecture, decisions, validation results, blockers or next actions change.
+- A task is complete only when the relevant code exists and its required verification has passed. Distinguish automated CI success from emulator/physical-device verification.
+- Current verified baseline: GitHub Actions run [48477489194](https://github.com/thefredyjacob/telegExMan/actions/runs/48477489194) passed Flutter dependency resolution, formatting, analysis, widget tests and Android debug APK build.
+- The CI Android project is generated in the workflow workspace. The repository still needs the native `android/` project and `pubspec.lock` committed; device installation/navigation are not yet verified.
+- Current next actions: generate and commit `android/` plus `pubspec.lock`, rerun CI against committed files, then install/test on Android before closing Phases 0 and 1.
+- Never infer current branch HEAD from an old status note. Record a commit SHA only after checking the branch or a fresh commit result.
