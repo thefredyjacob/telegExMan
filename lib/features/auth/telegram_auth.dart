@@ -213,7 +213,9 @@ class TelegramAuthService {
     _pending[extra] = completer;
     try {
       TdPlugin.instance.tdSend(clientId, jsonEncode(function.toJson(extra)));
-      final result = await completer.future.timeout(const Duration(seconds: 30));
+      final result = await completer.future.timeout(
+        const Duration(seconds: 30),
+      );
       if (result is! T) {
         throw StateError('Unexpected Telegram response: ${result.runtimeType}');
       }
