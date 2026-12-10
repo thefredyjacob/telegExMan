@@ -99,7 +99,7 @@ Committed on `dev` at `522ad591e663d30a20f26627042ead2a45316069`: integer-minor-
 
 ## Phase 3 implementation status
 
-Implemented on `dev`: exact integer-minor-unit `Money` with explicit currency/scale and overflow-checked arithmetic; account/category/expense/income/transfer records; UUID v4 ID helper; versioned `TGEX/1` JSON Telegram message codec; preservation of unknown metadata fields; deterministic AED fixtures; and unit tests for money and codec behavior. The one-time Dart formatter job passed and committed formatting output. The first full CI run passed formatting but failed `flutter analyze` on four style infos. Those style fixes were committed, and the Dart formatter workflow has applied the final formatting; a fresh full CI run is now required. The financial model is domain-only; no Drift schema or production sample seeding is included yet.
+Implemented on `dev`: exact integer-minor-unit `Money` with explicit currency/scale and overflow-checked arithmetic; account/category/expense/income/transfer records; UUID v4 ID helper; versioned `TGEX/1` JSON Telegram message codec; preservation of unknown metadata fields; deterministic AED fixtures; and unit tests for money and codec behavior. The one-time Dart formatter job passed and committed formatting output. The first full CI run passed formatting but failed `flutter analyze` on four style infos. Two corrections were made; the Dart formatter collapsed three single-statement brace blocks and the next analysis run still flagged them. The source is being adjusted to the exact analyzer-required form before another full run. The financial model is domain-only; no Drift schema or production sample seeding is included yet.
 
 ## Current implementation
 

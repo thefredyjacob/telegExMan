@@ -236,23 +236,26 @@ final class LedgerMessageCodec {
 
   static String _string(Map<String, dynamic> data, String key) {
     final value = data[key];
-    if (value is! String)
+    if (value is! String) {
       throw FormatException('Field "$key" must be a string.');
+    }
     return value;
   }
 
   static int _integer(Map<String, dynamic> data, String key) {
     final value = data[key];
-    if (value is! int)
+    if (value is! int) {
       throw FormatException('Field "$key" must be an integer.');
+    }
     return value;
   }
 
   static bool? _optionalBool(Map<String, dynamic> data, String key) {
     final value = data[key];
     if (value == null) return null;
-    if (value is! bool)
+    if (value is! bool) {
       throw FormatException('Field "$key" must be a boolean.');
+    }
     return value;
   }
 
