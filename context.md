@@ -59,7 +59,7 @@ Use versions compatible with the Telegrive reference where applicable. Do not ad
 - [x] Add minimal placeholder screens.
 - [ ] Generate platform projects and launch on Android emulator/device.
 - [ ] Verify iOS build on macOS.
-- [ ] Add first smoke test for app launch and primary navigation.
+- [x] Add first smoke test for app launch and primary navigation.
 
 **Exit criteria:** app launches on supported target platforms, navigation works, and analysis/tests pass.
 
@@ -88,12 +88,14 @@ The first foundation commit adds:
 - `analysis_options.yaml` and `.gitignore`.
 - `lib/main.dart` with ProviderScope.
 - `lib/app.dart` with a minimal three-destination app shell and light/dark themes.
+- `test/app_test.dart` covering navigation between all three destinations.
+- `.github/workflows/flutter.yml` running dependency resolution, formatting, analysis and tests on pushes/PRs to `dev` and `main`.
 
 No Telegram behavior, financial data model, database, or speculative feature scaffolding has been added yet.
 
 ## Environment and validation notes
 
-The current coding execution environment does not have the Flutter or Dart CLI installed. Therefore native platform generation, dependency resolution, formatting, analysis, tests and device builds have not yet been run. Do not report these as passing until executed.
+The current coding execution environment does not have the Flutter or Dart CLI installed. Native platform generation, local dependency resolution, formatting, analysis, tests and device builds have not yet been run. GitHub Actions is configured to run dependency resolution, formatting, analysis and tests, but its result must be checked before claiming validation.
 
 ## Working rules
 
