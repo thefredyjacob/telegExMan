@@ -19,6 +19,7 @@ void main() {
         expect(decoded.id, record.id);
         expect(decoded.createdAtMs, record.createdAtMs);
         expect(decoded.updatedAtMs, record.updatedAtMs);
+        expect(codec.encode(decoded), codec.encode(record));
       }
     });
 

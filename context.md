@@ -93,6 +93,10 @@ Use versions compatible with the Telegrive reference where applicable. Do not ad
 8. Receipts and reporting  
 9. Security, regression tests and release
 
+## Phase 3 implementation status
+
+Committed on `dev` at `522ad591e663d30a20f26627042ead2a45316069`: integer-minor-unit `Money`, typed account/category/expense/income/transfer records, UUID v4 ID helper, `TGEX/1` JSON Telegram message codec, preservation of unknown root metadata, deterministic AED fixtures, and unit tests. The first CI run failed at strict Dart formatting; the Android build was skipped because it now depends on successful checks. Formatting and a fresh full CI run remain required before calling Phase 3 verified.
+
 ## Current implementation
 
 The foundation currently includes:

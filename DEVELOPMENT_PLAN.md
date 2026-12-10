@@ -62,12 +62,12 @@
 
 ## Phase 3 — Financial domain and message protocol
 
-- [ ] Define typed domain models for accounts, categories, expenses, income and transfers.
-- [ ] Implement integer minor-unit money handling with explicit currency and scale.
-- [ ] Implement versioned Telegram message encoding/decoding.
-- [ ] Preserve unknown metadata fields during edits.
-- [ ] Add deterministic unit tests for financial rules and codec behavior.
-- [ ] Create deterministic sample ledger fixtures (accounts, categories, expenses, income and transfers) for tests and UI previews; never silently seed production user data.
+- [x] Define typed domain models for accounts, categories, expenses, income and transfers (initial implementation; pending CI verification).
+- [x] Implement integer minor-unit money handling with explicit currency and scale (no floating-point conversion; arithmetic checks overflow).
+- [x] Implement versioned Telegram message encoding/decoding (`TGEX/1` JSON text envelope; pending CI verification).
+- [x] Preserve unknown metadata fields during edits.
+- [~] Add deterministic unit tests for money and codec behavior (awaiting CI).
+- [x] Create deterministic AED sample ledger fixtures (accounts, categories, expenses, income and transfers) for tests and UI previews; never silently seed production user data.
 - [ ] Define presentation requirements and screen states against the finalized domain/repository contract.
 
 ## Phase 4 — Local index
@@ -115,6 +115,8 @@
 - [ ] Prepare versioned release notes and GitHub Release.
 
 ## Current actual state
+
+Phase 3 domain implementation is committed on `dev` (commit `522ad591e663d30a20f26627042ead2a45316069`): exact money values, typed ledger records, versioned `TGEX/1` codec, unknown-field preservation, deterministic AED fixtures and unit tests. CI on that commit failed only at the strict Dart formatting check; the Android build was correctly skipped by the dependency gate. Formatting and subsequent full CI verification are pending.
 
 The repository has a Flutter foundation plus an initial Telegram authentication implementation. Home, Transactions and Accounts are navigation placeholders only; the physical-device screenshots verify navigation, not completed product layouts. It includes Home/Transactions/Accounts navigation, a Connect Telegram screen, TDLib initialization and receive isolate, encrypted TDLib database setup, and phone/code/two-step-password sign-in. Ledger channels, financial domain, Drift index, CRUD, sync and offline outbox remain unimplemented.
 

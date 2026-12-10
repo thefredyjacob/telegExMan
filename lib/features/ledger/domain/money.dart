@@ -5,11 +5,11 @@ String newLedgerId() => const Uuid().v4();
 
 /// Exact monetary value. [minorUnits] is never represented with a double.
 final class Money implements Comparable<Money> {
-  const Money({
+  const Money._({
     required this.minorUnits,
     required this.currencyCode,
     required this.scale,
-  }) : assert(scale >= 0 && scale <= 6);
+  });
 
   final int minorUnits;
   final String currencyCode;
@@ -21,7 +21,7 @@ final class Money implements Comparable<Money> {
     required int scale,
   }) {
     _validateCurrency(currencyCode, scale);
-    return Money(
+    return Money._(
       minorUnits: minorUnits,
       currencyCode: currencyCode,
       scale: scale,
@@ -58,7 +58,7 @@ final class Money implements Comparable<Money> {
     if (value < min || value > max) {
       throw FormatException('Amount is outside the supported integer range.');
     }
-    return Money(
+    return Money._(
       minorUnits: value.toInt(),
       currencyCode: currencyCode,
       scale: scale,
@@ -67,27 +67,28 @@ final class Money implements Comparable<Money> {
 
   Money operator +(Money other) {
     _requireSameUnit(other);
-    return Money(
-      minorUnits: minorUnits + other.minorUnits,
-      currencyCode: currencyCode,
-      scale: scale,
-    );
+    return _fromBigInt(BigInt.from(minorUnits) + BigInt.from(other.minorUnits));
   }
 
   Money operator -(Money other) {
     _requireSameUnit(other);
-    return Money(
-      minorUnits: minorUnits - other.minorUnits,
+    return _fromBigInt(BigInt.from(minorUnits) - BigInt.from(other.minorUnits));
+  }
+
+  Money operator -() => _fromBigInt(-BigInt.from(minorUnits));
+
+  Money _fromBigInt(BigInt value) {
+    final min = BigInt.from(-0x7fffffffffffffff) - BigInt.one;
+    final max = BigInt.from(0x7fffffffffffffff);
+    if (value < min || value > max) {
+      throw RangeError('Money arithmetic exceeds the supported integer range.');
+    }
+    return Money._(
+      minorUnits: value.toInt(),
       currencyCode: currencyCode,
       scale: scale,
     );
   }
-
-  Money operator -() => Money(
-        minorUnits: -minorUnits,
-        currencyCode: currencyCode,
-        scale: scale,
-      );
 
   @override
   int compareTo(Money other) {
