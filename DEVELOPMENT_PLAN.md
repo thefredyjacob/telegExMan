@@ -121,10 +121,11 @@ The repository is at the Flutter application foundation stage. The current code 
 
 1. Run `tool/bootstrap_android.ps1` on Windows to generate the native Android project and lockfile locally.
 2. Review and commit `android/` and `pubspec.lock` to `dev`.
-3. Run CI against the committed native project.
-4. Install the debug APK on an Android device and verify launch/navigation.
-5. Close Phase 0 and Phase 1 only after their remaining exit criteria are verified.
-6. Begin Phase 2 by inspecting Telegrive's actual TDLib flow before writing integration code.
+3. Update `.github/workflows/flutter.yml` to build the committed Android project directly (remove the CI scaffolding-generation step once the native project is committed).
+4. Run CI against the committed native project.
+5. Install the debug APK on an Android device and verify launch/navigation.
+6. Close Phase 0 and Phase 1 only after their remaining exit criteria are verified.
+7. Begin Phase 2 by inspecting Telegrive's actual TDLib flow before writing integration code.
 
 ## Update protocol
 
