@@ -5,7 +5,7 @@
 **Repository:** https://github.com/thefredyjacob/telegExMan  
 **Branch:** `dev`  
 **Last reconciled:** 2026-12-10  
-**Current verified baseline:** full Flutter checks and Android debug APK build passed in run [48484377277](https://github.com/thefredyjacob/telegExMan/actions/runs/48484377277), on commit `edb8ffc75e68c86c4ccf5ab205abf70252794618`. Final strict CI run [48484837610](https://github.com/thefredyjacob/telegExMan/actions/runs/48484837610) passed formatting, analysis and widget tests; its Android build was still running at last check.
+**Current verified baseline:** latest pre-port full CI and Android debug APK passed in run [48505178855](https://github.com/thefredyjacob/telegExMan/actions/runs/48505178855), commit `1503efc238eadc7f9b8e7b4cf4f6ace10fb56f6f`. Telegrive source-port commit `e7608b6818e6f9ad75e7c5b8ca5286a2f3273e19` is awaiting CI run [48529385507](https://github.com/thefredyjacob/telegExMan/actions/runs/48529385507).
 
 ## Status legend
 
@@ -150,3 +150,17 @@ After every meaningful change:
 5. Commit code and its corresponding documentation together whenever practical.
 
 Never invent a passing test, build, device check, feature or commit. Keep `context.md` as the handoff summary and this file as the detailed execution checklist.
+
+
+## Telegrive implementation port — 2026-12-10
+
+- [x] Copy Telegrive's actual Telegram client, receiver, ownership, native-library loader, secure store, instance lock, device information and Telegram exception implementation into corresponding telegExMan paths.
+- [x] Copy Telegrive's platform helper and shared formatters required by the port.
+- [x] Adapt application identity and Telegram API credential defaults in `AppConfig` for telegExMan.
+- [x] Add required package dependencies (`path`, `package_info_plus`, `shared_preferences`, `intl`).
+- [x] Include Telegrive's GPL-3.0 license and `NOTICE.md` attribution.
+- [ ] Wire the ported `TelegramClient` into the app and replace the parallel custom TDLib receiver/auth service.
+- [ ] Complete full Telegrive authentication lifecycle and auth screens.
+- [ ] Verify port CI before any subsequent Android build.
+
+**Port commit:** `e7608b6818e6f9ad75e7c5b8ca5286a2f3273e19`. The source port is an initial implementation step, not a completed Telegram foundation. No live Telegram login has been claimed.

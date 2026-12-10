@@ -7,6 +7,8 @@
 **Stable branch:** `main`  
 **Last updated:** 2026-12-10
 
+**Latest implementation commit:** `e7608b6818e6f9ad75e7c5b8ca5286a2f3273e19` on `dev`.
+
 ## Product
 
 telegExMan is a personal expense manager. The Flutter app is the frontend; one private Telegram channel per ledger stores authoritative financial records. The device keeps a rebuildable Drift/SQLite index and durable offline outbox.
@@ -153,3 +155,12 @@ The selected `handy_tdlib` package is Android-only. Its published documentation 
 - The Android project is intentionally generated in the GitHub Actions workspace; no local Windows machine or Codespaces environment is required. `pubspec.lock` is not committed yet. APK installation and real Telegram login have not been verified on a device.
 - Current next actions: configure Telegram API repository secrets, rebuild/install the credentialed APK, verify TDLib startup and a real sign-in on Android (phone/code/2FA plus restart/session persistence), then add remaining authorization alternatives and ledger-channel discovery. Keep scaffolding and APK generation in GitHub Actions; no local Windows machine is required.
 - Never infer current branch HEAD from an old status note. Record a commit SHA only after checking the branch or a fresh commit result.
+
+
+## Telegrive source port — implementation update
+
+The first source-port commit copies Telegrive's actual Telegram infrastructure into matching paths: `TelegramClient`, `TdReceiver`, `TdOwnership`, `td_library`, `SecureStore`, `InstanceLock`, `DeviceInfo`, `TelegramException`, `AppPlatform`, and shared formatters. `AppConfig` is adapted only for telegExMan identity and build-time Telegram API credential defaults. Telegrive's GPL-3.0 license and source attribution notice are now included.
+
+The port is not yet wired into the existing authentication screen/service. Do not run both Telegram receive loops together. The existing `lib/features/auth/telegram_auth.dart` remains pending replacement by the ported client/auth lifecycle. Channel discovery, finance protocol adaptation, Drift index, sync, outbox, snapshots and finance UI are not implemented by this commit.
+
+**CI:** workflow run `48529385507` for commit `e7608b6818e6f9ad75e7c5b8ca5286a2f3273e19` was in progress at the last check. No Android build result is claimed until its checks pass.
