@@ -211,12 +211,18 @@ class TelegramAuthService {
     final extra = '${++_requestId}';
     final completer = Completer<td.TdObject>();
     _pending[extra] = completer;
-    TdPlugin.instance.tdSend(clientId, jsonEncode(function.toJson(extra)));
-    final result = await completer.future.timeout(const Duration(seconds: 30));
-    if (result is! T) {
-      throw StateError('Unexpected Telegram response: ${result.runtimeType}');
+    try {
+      TdPlugin.instance.tdSend(clientId, jsonEncode(function.toJson(extra)));
+      final result = await completer.future.timeout(const Duration(seconds: 30));
+      if (result is! T) {
+        throw StateError('Unexpected Telegram response: ${result.runtimeType}');
+      }
+      return result;
+    } finally {
+      // A timed-out request must not leave an unreachable completer behind.
+      // A late TDLib response is safely ignored by _handleReceiverMessage.
+      _pending.remove(extra);
     }
-    return result;
   }
 
   void _sendQuietly(td.TdFunction function) {

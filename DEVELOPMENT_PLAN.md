@@ -46,7 +46,7 @@
 ## Phase 2 — Telegram integration
 
 - [x] Inspect Telegrive's TDLib initialization, authorization lifecycle and secure database-key handling.
-- [~] Implement TDLib initialization, background receive loop, parameter setup and phone/code/password authorization UI.
+- [~] Implement TDLib initialization, background receive loop, parameter setup and phone/code/password authorization UI.\n- [x] Remove timed-out requests from the pending-response map to prevent stale completer leaks.
 - [~] Store the TDLib database encryption key in Android secure storage; verify persistence with a real-device sign-in and restart.
 - [ ] Create or discover exactly one valid private ledger channel per ledger.
 - [ ] Implement and validate the pinned ledger identity message.
