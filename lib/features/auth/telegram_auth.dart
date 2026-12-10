@@ -4,7 +4,7 @@ import 'dart:isolate';
 import 'dart:io';
 import 'dart:math';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:handy_tdlib/api.dart' as td;
@@ -158,9 +158,9 @@ class TelegramAuthService {
   Future<void> _configureTdlib() async {
     try {
       final support = await getApplicationSupportDirectory();
-      final root = Directory('\${support.path}/telegexman/tdlib');
-      final database = Directory('\${root.path}/database');
-      final files = Directory('\${root.path}/files');
+      final root = Directory('${support.path}/telegexman/tdlib');
+      final database = Directory('${root.path}/database');
+      final files = Directory('${root.path}/files');
       await database.create(recursive: true);
       await files.create(recursive: true);
 
@@ -198,13 +198,13 @@ class TelegramAuthService {
   Future<T> _send<T extends td.TdObject>(td.TdFunction function) async {
     final clientId = _clientId;
     if (clientId == null) throw StateError('Telegram is not initialized.');
-    final extra = '\${++_requestId}';
+    final extra = '${++_requestId}';
     final completer = Completer<td.TdObject>();
     _pending[extra] = completer;
     TdPlugin.instance.tdSend(clientId, jsonEncode(function.toJson(extra)));
     final result = await completer.future.timeout(const Duration(seconds: 30));
     if (result is! T) {
-      throw StateError('Unexpected Telegram response: \${result.runtimeType}');
+      throw StateError('Unexpected Telegram response: ${result.runtimeType}');
     }
     return result;
   }
@@ -334,7 +334,11 @@ class _ConnectTelegramScreenState extends ConsumerState<ConnectTelegramScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final snapshot = ref.watch(telegramAuthSnapshotProvider).valueOrNull;
+    final snapshot = ref.watch(telegramAuthSnapshotProvider).when(
+      data: (value) => value,
+      error: (error, stackTrace) => null,
+      loading: () => null,
+    );
     final state = snapshot?.authorizationState;
     final title = switch (state) {
       td.AuthorizationStateWaitPhoneNumber() => 'Your phone number',
