@@ -135,5 +135,5 @@ The selected `handy_tdlib` package is Android-only. Its published documentation 
 - A task is complete only when the relevant code exists and its required verification has passed. Distinguish automated CI success from emulator/physical-device verification.
 - Current verified baseline: GitHub Actions run [48481798913](https://github.com/thefredyjacob/telegExMan/actions/runs/48481798913) passed Flutter dependency resolution, formatting, analysis, widget tests and Android debug APK build; its APK artifact is available until 2026-12-24.
 - The CI Android project is generated in the workflow workspace. The repository still needs the native `android/` project and `pubspec.lock` committed; device installation/navigation are not yet verified.
-- Current next actions: generate and commit `android/` plus `pubspec.lock`, rerun CI against committed files, then install/test on Android before closing Phases 0 and 1.
+- Current next actions: generate and commit `android/` plus `pubspec.lock`; then change CI to build the committed Android project rather than generating a fresh one; rerun CI and install/test on Android before closing Phases 0 and 1.
 - Never infer current branch HEAD from an old status note. Record a commit SHA only after checking the branch or a fresh commit result.
