@@ -15,6 +15,10 @@ dependencies:
   handy_tdlib: ^2.3.10
   flutter_secure_storage: ^11.2.0
   path_provider: ^2.1.6
+  path: ^1.9.1
+  package_info_plus: ^10.2.2
+  shared_preferences: ^2.5.5
+  intl: ^0.20.3
   uuid: ^4.7.0
 
 dev_dependencies:
