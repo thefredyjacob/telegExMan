@@ -38,8 +38,8 @@
 - [x] Pass Dart formatting, Flutter analysis and widget tests in GitHub Actions.
 - [x] Build Android debug APK in GitHub Actions.
 - [x] Publish debug APK as workflow artifact `telegExMan-debug-apk` (14-day retention).
-- [ ] Install and launch the APK on an Android emulator or physical device.
-- [ ] Verify primary navigation on a physical Android device.
+- [x] Install and launch the APK on a physical Android device (user-confirmed, 2026-12-10).
+- [x] Verify Home, Transactions and Accounts navigation on a physical Android device (user-confirmed screenshots, 2026-12-10).
 
 **Phase exit:** app launch and navigation verified on Android device/emulator; analysis, tests and Android build pass.
 
@@ -67,6 +67,8 @@
 - [ ] Implement versioned Telegram message encoding/decoding.
 - [ ] Preserve unknown metadata fields during edits.
 - [ ] Add deterministic unit tests for financial rules and codec behavior.
+- [ ] Create deterministic sample ledger fixtures (accounts, categories, expenses, income and transfers) for tests and UI previews; never silently seed production user data.
+- [ ] Define presentation requirements and screen states against the finalized domain/repository contract.
 
 ## Phase 4 — Local index
 
@@ -74,6 +76,7 @@
 - [ ] Add repositories/DAOs for the rebuildable local index.
 - [ ] Keep Telegram transport types outside domain and presentation layers.
 - [ ] Verify the index can be rebuilt from Telegram history.
+- [ ] Add an explicit development/demo seed path that is isolated from a real Telegram-connected ledger.
 
 ## Phase 5 — Transaction workflows
 
@@ -113,7 +116,7 @@
 
 ## Current actual state
 
-The repository has a Flutter foundation plus an initial Telegram authentication implementation. It includes Home/Transactions/Accounts navigation, a Connect Telegram screen, TDLib initialization and receive isolate, encrypted TDLib database setup, and phone/code/two-step-password sign-in. Ledger channels, financial domain, Drift index, CRUD, sync and offline outbox remain unimplemented.
+The repository has a Flutter foundation plus an initial Telegram authentication implementation. Home, Transactions and Accounts are navigation placeholders only; the physical-device screenshots verify navigation, not completed product layouts. It includes Home/Transactions/Accounts navigation, a Connect Telegram screen, TDLib initialization and receive isolate, encrypted TDLib database setup, and phone/code/two-step-password sign-in. Ledger channels, financial domain, Drift index, CRUD, sync and offline outbox remain unimplemented.
 
 ### Verified validation
 
@@ -125,11 +128,13 @@ The repository has a Flutter foundation plus an initial Telegram authentication 
 
 ### Immediate next actions
 
-1. Add `TELEGRAM_API_ID` and `TELEGRAM_API_HASH` as repository Actions secrets from my.telegram.org/apps.
-2. Install the debug APK on Android and verify native TDLib startup, phone/code/2FA login and session restoration.
-3. Add registration/email auth states as needed, then implement private ledger-channel discovery and creation.
-4. Capture `pubspec.lock` through CI to make dependency resolution reproducible.
-5. Keep Android scaffolding and APK generation in GitHub Actions; no local Windows environment is assumed.
+1. Make CI formatting, analysis and tests a required prerequisite for Android APK builds; verify the newly formatted commit on a fresh run.
+2. Add `TELEGRAM_API_ID` and `TELEGRAM_API_HASH` as repository Actions secrets from my.telegram.org/apps, rebuild/install and verify native TDLib startup, phone/code/2FA login and session restoration.
+3. Finish Phase 3 domain types and versioned codec with deterministic seeded fixtures and unit tests.
+4. Implement Phase 4 Drift index and rebuild mapping from Telegram history.
+5. Build production Home, Transactions and Accounts screens against repositories, using fixtures/demo mode for visual and workflow verification.
+6. Capture `pubspec.lock` through CI to make dependency resolution reproducible.
+7. Keep Android scaffolding and APK generation in GitHub Actions; no local Windows environment is assumed.
 
 ## Update protocol
 

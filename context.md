@@ -70,8 +70,8 @@ Use versions compatible with the Telegrive reference where applicable. Do not ad
 - [x] Add first smoke test for app launch and primary navigation.
 - [x] Build Android debug APK successfully in GitHub Actions.
 - [x] Upload debug APK as a downloadable GitHub Actions artifact (14-day retention).
-- [ ] Install and launch the APK on an Android emulator/device.
-- [ ] Verify navigation on a physical Android device.
+- [x] Install and launch the APK on a physical Android device (user-confirmed, 2026-12-10).
+- [x] Verify Home, Transactions and Accounts navigation on a physical Android device (user-confirmed screenshots, 2026-12-10).
 
 **Exit criteria:** app launches on Android, navigation works, and analysis/tests/build pass.
 
@@ -103,6 +103,8 @@ The foundation currently includes:
 - `lib/features/auth/telegram_auth.dart` with TDLib initialization, a background receive isolate, encrypted database-key storage, and phone/code/2FA-password authorization UI. API credentials are supplied only via build defines.
 - `test/app_test.dart` covering navigation between all three destinations.
 - `.github/workflows/flutter.yml` running dependency resolution, formatting, analysis and tests, plus a separate Android job that generates Android scaffolding, builds a debug APK and uploads it as the `telegExMan-debug-apk` artifact (14-day retention).
+
+The three main destinations are currently navigation placeholders, not finished financial screens. Screen design and workflows must be built after the Phase 3 domain/codec contract is defined; use deterministic sample fixtures for UI verification, never seed the user's real ledger by default.
 
 Initial Telegram authentication implementation is in progress. It initializes TDLib on demand, stores its database encryption key in Android secure storage, and supports phone, login code and two-step password. Request timeout cleanup is now hardened so timed-out requests do not leak pending completers. Registration/email/QR flows and ledger setup remain outstanding. Physical Android launch and the three primary navigation destinations have been user-verified; real Telegram login remains blocked until API credentials are supplied to GitHub Actions and a new APK is installed.
 
@@ -139,7 +141,7 @@ The selected `handy_tdlib` package is Android-only. Its published documentation 
 - `context.md` is the concise handoff and architecture/status summary; `DEVELOPMENT_PLAN.md` is the detailed task ledger.
 - Update both documents whenever implementation, architecture, decisions, validation results, blockers or next actions change.
 - A task is complete only when the relevant code exists and its required verification has passed. Distinguish automated CI success from emulator/physical-device verification.
-- Current verified baseline: GitHub Actions run [48484377277](https://github.com/thefredyjacob/telegExMan/actions/runs/48484377277) passed Flutter dependency resolution, formatting, analysis, widget tests and Android debug APK build on commit `edb8ffc75e68c86c4ccf5ab205abf70252794618`. The `telegExMan-debug-apk` artifact (119,719,559-byte ZIP) is available until 2026-12-24. The final strict CI run [48484837610](https://github.com/thefredyjacob/telegExMan/actions/runs/48484837610) passed formatting, analysis and tests; its Android build was still running at last check.
+- Current historical verified baseline: GitHub Actions run [48484377277](https://github.com/thefredyjacob/telegExMan/actions/runs/48484377277) passed Flutter dependency resolution, formatting, analysis, widget tests and Android debug APK build on commit `edb8ffc75e68c86c4ccf5ab205abf70252794618`. The `telegExMan-debug-apk` artifact (119,719,559-byte ZIP) is available until 2026-12-24. The final strict CI run [48484837610](https://github.com/thefredyjacob/telegExMan/actions/runs/48484837610) passed formatting, analysis and tests; its Android build was still running at last check.
 - The Android project is intentionally generated in the GitHub Actions workspace; no local Windows machine or Codespaces environment is required. `pubspec.lock` is not committed yet. APK installation and real Telegram login have not been verified on a device.
 - Current next actions: configure Telegram API repository secrets, rebuild/install the credentialed APK, verify TDLib startup and a real sign-in on Android (phone/code/2FA plus restart/session persistence), then add remaining authorization alternatives and ledger-channel discovery. Keep scaffolding and APK generation in GitHub Actions; no local Windows machine is required.
 - Never infer current branch HEAD from an old status note. Record a commit SHA only after checking the branch or a fresh commit result.

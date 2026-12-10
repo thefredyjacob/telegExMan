@@ -21,6 +21,7 @@ jobs:
       - run: flutter test
 
   android-build:
+    needs: analyze-and-test
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
