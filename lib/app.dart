@@ -5,9 +5,9 @@ final _router = GoRouter(
   routes: [
     ShellRoute(
       builder: (context, state, child) => _AppShell(
-        location: state.uri.path,
-        child: child,
-      ),
+            location: state.uri.path,
+            child: child,
+          ),
       routes: [
         GoRoute(
           path: '/',
