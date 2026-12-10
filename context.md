@@ -99,7 +99,7 @@ Committed on `dev` at `522ad591e663d30a20f26627042ead2a45316069`: integer-minor-
 
 ## Phase 3 implementation status
 
-Implemented on `dev`: exact integer-minor-unit `Money` with explicit currency/scale and overflow-checked arithmetic; account/category/expense/income/transfer records; UUID v4 ID helper; versioned `TGEX/1` JSON Telegram message codec; preservation of unknown metadata fields; deterministic AED fixtures; and unit tests for money and codec behavior. The one-time Dart formatter job passed and committed formatting output. The next full CI run must pass formatting, analysis and tests before the APK build runs. The financial model is domain-only; no Drift schema or production sample seeding is included yet.
+Implemented on `dev`: exact integer-minor-unit `Money` with explicit currency/scale and overflow-checked arithmetic; account/category/expense/income/transfer records; UUID v4 ID helper; versioned `TGEX/1` JSON Telegram message codec; preservation of unknown metadata fields; deterministic AED fixtures; and unit tests for money and codec behavior. The one-time Dart formatter job passed and committed formatting output. The next full CI run passed formatting but failed `flutter analyze` on four style infos; these are being corrected before rerunning tests and build. The financial model is domain-only; no Drift schema or production sample seeding is included yet.
 
 ## Current implementation
 

@@ -261,7 +261,9 @@ final class LedgerMessageCodec {
       final keys = value.keys.map((key) => key.toString()).toList()..sort();
       return {for (final key in keys) key: _sortJson(value[key])};
     }
-    if (value is List) return value.map(_sortJson).toList();
+    if (value is List) {
+      return value.map(_sortJson).toList();
+    }
     return value;
   }
 }
