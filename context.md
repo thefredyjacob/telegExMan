@@ -46,7 +46,7 @@ Use versions compatible with the Telegrive reference where applicable. Do not ad
 - [x] Add Flutter/Dart ignore rules.
 - [ ] Generate native platform scaffolding with Flutter SDK (Android and iOS first).
 - [ ] Resolve dependencies with the target Flutter/Dart SDK.
-- [ ] Run `dart format`, `flutter analyze` and `flutter test` (formatter passed in CI; analyzer fixes committed, test pending).
+- [x] Run `dart format`, `flutter analyze` and `flutter test` in GitHub Actions.
 - [ ] Confirm minimum supported OS versions and TDLib native binary availability.
 
 **Exit criteria:** reproducible Flutter environment; dependency resolution, analysis and tests pass on a real Flutter SDK.
@@ -95,7 +95,7 @@ No Telegram behavior, financial data model, database, or speculative feature sca
 
 ## Environment and validation notes
 
-CI confirmed `flutter pub get` succeeds. Initial format check exposed formatting changes in `lib/app.dart` and `test/app_test.dart`; canonical formatter output was captured from CI. Flutter 3.50.2 deprecates `package:flutter/material.dart` in favor of `package:material_ui/material_ui.dart`; app imports were updated and `material_ui` is declared directly. Analyzer also found one unused test import, removed. The formatter, analyzer and widget test must pass on the next CI run. Native platform generation and device builds remain pending.
+GitHub Actions on commit `fb1d317811d986b8dc39ec276fa89d0232d43106` passed dependency resolution, Dart formatting, Flutter analysis and the navigation widget test. Flutter 3.50.2 deprecates `package:flutter/material.dart` in favor of `package:material_ui/material_ui.dart`; the app now uses the direct `material_ui: ^1.13.0` dependency. An unused test import was removed. Native platform generation and device builds remain pending.
 
 ## Working rules
 
