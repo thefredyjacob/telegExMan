@@ -70,6 +70,7 @@ Use versions compatible with the Telegrive reference where applicable. Do not ad
 - [x] Add minimal placeholder screens.
 - [x] Add first smoke test for app launch and primary navigation.
 - [x] Build Android debug APK successfully in GitHub Actions.
+- [x] Upload debug APK as a downloadable GitHub Actions artifact (14-day retention).
 - [ ] Install and launch the APK on an Android emulator/device.
 - [ ] Verify navigation on a physical Android device.
 
@@ -101,7 +102,7 @@ The foundation currently includes:
 - `lib/main.dart` with ProviderScope.
 - `lib/app.dart` with a minimal three-destination app shell and light/dark themes, using `material_ui` (Flutter 3.50+).
 - `test/app_test.dart` covering navigation between all three destinations.
-- `.github/workflows/flutter.yml` running dependency resolution, formatting, analysis and tests, plus a separate Android job that generates Android scaffolding and builds a debug APK.
+- `.github/workflows/flutter.yml` running dependency resolution, formatting, analysis and tests, plus a separate Android job that generates Android scaffolding, builds a debug APK and uploads it as the `telegExMan-debug-apk` artifact (14-day retention).
 - `tool/bootstrap_android.ps1` for generating Android scaffolding and `pubspec.lock` locally on Windows.
 
 No Telegram behavior, financial data model, database, or speculative feature scaffolding has been added yet.
@@ -114,7 +115,7 @@ GitHub Actions run `48477489194` passed both jobs on commit `4c8532abd64399964eb
 
 Flutter 3.50.2 deprecates `package:flutter/material.dart` in favor of `package:material_ui/material_ui.dart`; the app uses the direct `material_ui: ^1.13.0` dependency. The unused test import was removed.
 
-The Android build was validated in a generated CI workspace. The native `android/` project and `pubspec.lock` are not yet committed. Run `powershell -ExecutionPolicy Bypass -File .\tool\bootstrap_android.ps1` from the repository root on Windows, then review and commit `android/` and `pubspec.lock`. After committing, CI can validate the committed native project directly.
+The Android build is validated in a generated CI workspace. The debug APK is uploaded as a downloadable workflow artifact named `telegExMan-debug-apk` with 14-day retention. Open the successful Android workflow run, then its Artifacts section to download it. The native `android/` project and `pubspec.lock` are not yet committed. Run `powershell -ExecutionPolicy Bypass -File .\tool\bootstrap_android.ps1` from the repository root on Windows, then review and commit `android/` and `pubspec.lock`. After committing, CI can validate the committed native project directly.
 
 The selected `handy_tdlib` package is Android-only. Its published documentation identifies Android support and bundled `libtdjson.so`; iOS is not declared. Keep iOS deferred rather than claiming cross-platform support.
 
