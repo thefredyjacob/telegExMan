@@ -97,6 +97,10 @@ Use versions compatible with the Telegrive reference where applicable. Do not ad
 
 Committed on `dev` at `522ad591e663d30a20f26627042ead2a45316069`: integer-minor-unit `Money`, typed account/category/expense/income/transfer records, UUID v4 ID helper, `TGEX/1` JSON Telegram message codec, preservation of unknown root metadata, deterministic AED fixtures, and unit tests. The first CI run failed at strict Dart formatting; the Android build was skipped because it now depends on successful checks. Formatting and a fresh full CI run remain required before calling Phase 3 verified.
 
+## Phase 3 implementation status
+
+Implemented on `dev`: exact integer-minor-unit `Money` with explicit currency/scale and overflow-checked arithmetic; account/category/expense/income/transfer records; UUID v4 ID helper; versioned `TGEX/1` JSON Telegram message codec; preservation of unknown metadata fields; deterministic AED fixtures; and unit tests for money and codec behavior. The one-time Dart formatter job passed and committed formatting output. The next full CI run must pass formatting, analysis and tests before the APK build runs. The financial model is domain-only; no Drift schema or production sample seeding is included yet.
+
 ## Current implementation
 
 The foundation currently includes:

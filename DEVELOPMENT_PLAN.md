@@ -66,7 +66,7 @@
 - [x] Implement integer minor-unit money handling with explicit currency and scale (no floating-point conversion; arithmetic checks overflow).
 - [x] Implement versioned Telegram message encoding/decoding (`TGEX/1` JSON text envelope; pending CI verification).
 - [x] Preserve unknown metadata fields during edits.
-- [~] Add deterministic unit tests for money and codec behavior (awaiting CI).
+- [~] Add deterministic unit tests for money and codec behavior (formatter passed; full analysis/tests/build pending).
 - [x] Create deterministic AED sample ledger fixtures (accounts, categories, expenses, income and transfers) for tests and UI previews; never silently seed production user data.
 - [ ] Define presentation requirements and screen states against the finalized domain/repository contract.
 
@@ -115,6 +115,8 @@
 - [ ] Prepare versioned release notes and GitHub Release.
 
 ## Current actual state
+
+The Phase 3 implementation is now on `dev` (initial feature commit `522ad591e663d30a20f26627042ead2a45316069`, formatter-corrected follow-up `8debbd15c42e96f9c69e8de857b0559e8aec16da`, formatter output commit `bb3d920ba1b5d06401146efbc832b6934e4f9d1c`). Formatting has passed in the one-time formatter workflow; the strict full CI pipeline must still pass before Android build is eligible. A const codec constructor was added before the next full verification.
 
 Phase 3 domain implementation is committed on `dev` (commit `522ad591e663d30a20f26627042ead2a45316069`): exact money values, typed ledger records, versioned `TGEX/1` codec, unknown-field preservation, deterministic AED fixtures and unit tests. CI on that commit failed only at the strict Dart formatting check; the Android build was correctly skipped by the dependency gate. Formatting and subsequent full CI verification are pending.
 

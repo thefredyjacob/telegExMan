@@ -6,6 +6,8 @@ import '../domain/money.dart';
 /// Versioned Telegram text format. The prefix is intentionally visible so
 /// messages can be identified without decoding their JSON body.
 final class LedgerMessageCodec {
+  const LedgerMessageCodec();
+
   static const currentVersion = 1;
   static const _prefix = 'TGEX/1\n';
   static const _knownKeys = {
