@@ -56,7 +56,9 @@ final class Money implements Comparable<Money> {
     final min = BigInt.from(-0x7fffffffffffffff) - BigInt.one;
     final max = BigInt.from(0x7fffffffffffffff);
     if (value < min || value > max) {
-      throw const FormatException('Amount is outside the supported integer range.');
+      throw const FormatException(
+        'Amount is outside the supported integer range.',
+      );
     }
     return Money._(
       minorUnits: value.toInt(),
