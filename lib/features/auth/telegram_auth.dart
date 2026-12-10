@@ -334,11 +334,13 @@ class _ConnectTelegramScreenState extends ConsumerState<ConnectTelegramScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final snapshot = ref.watch(telegramAuthSnapshotProvider).when(
-      data: (value) => value,
-      error: (error, stackTrace) => null,
-      loading: () => null,
-    );
+    final snapshot = ref
+        .watch(telegramAuthSnapshotProvider)
+        .when(
+          data: (value) => value,
+          error: (error, stackTrace) => null,
+          loading: () => null,
+        );
     final state = snapshot?.authorizationState;
     final title = switch (state) {
       td.AuthorizationStateWaitPhoneNumber() => 'Your phone number',
