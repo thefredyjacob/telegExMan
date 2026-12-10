@@ -1,5 +1,8 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+
+import 'features/auth/telegram_auth.dart';
 
 final _router = GoRouter(
   routes: [
@@ -12,6 +15,7 @@ final _router = GoRouter(
           builder: (context, state) => const _Page(
             title: 'Home',
             message: 'Your ledger will appear here.',
+            showConnect: true,
           ),
         ),
         GoRoute(
@@ -27,6 +31,10 @@ final _router = GoRouter(
             title: 'Accounts',
             message: 'Your accounts will appear here.',
           ),
+        ),
+        GoRoute(
+          path: '/connect',
+          builder: (context, state) => const ConnectTelegramScreen(),
         ),
       ],
     ),
@@ -81,7 +89,6 @@ class _AppShell extends StatelessWidget {
       '/accounts' => 2,
       _ => 0,
     };
-
     return Scaffold(
       body: SafeArea(child: child),
       bottomNavigationBar: NavigationBar(
@@ -116,17 +123,35 @@ class _AppShell extends StatelessWidget {
 }
 
 class _Page extends StatelessWidget {
-  const _Page({required this.title, required this.message});
+  const _Page({
+    required this.title,
+    required this.message,
+    this.showConnect = false,
+  });
 
   final String title;
   final String message;
+  final bool showConnect;
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: Text(title)),
       body: Center(
-        child: Text(message, style: Theme.of(context).textTheme.bodyLarge),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(message, style: Theme.of(context).textTheme.bodyLarge),
+            if (showConnect) ...[
+              const SizedBox(height: 20),
+              FilledButton.icon(
+                onPressed: () => context.go('/connect'),
+                icon: const Icon(Icons.send_outlined),
+                label: const Text('Connect Telegram'),
+              ),
+            ],
+          ],
+        ),
       ),
     );
   }

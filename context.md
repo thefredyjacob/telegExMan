@@ -100,12 +100,13 @@ The foundation currently includes:
 - `pubspec.yaml` with Flutter, Riverpod, GoRouter and the Telegrive-compatible `handy_tdlib: ^2.3.10` dependency.
 - `analysis_options.yaml` and `.gitignore`.
 - `lib/main.dart` with ProviderScope.
-- `lib/app.dart` with a minimal three-destination app shell and light/dark themes, using `material_ui` (Flutter 3.50+).
+- `lib/app.dart` with a three-destination app shell, light/dark themes and a Connect Telegram route.
+- `lib/features/auth/telegram_auth.dart` with TDLib initialization, a background receive isolate, encrypted database-key storage, and phone/code/2FA-password authorization UI. API credentials are supplied only via build defines.
 - `test/app_test.dart` covering navigation between all three destinations.
 - `.github/workflows/flutter.yml` running dependency resolution, formatting, analysis and tests, plus a separate Android job that generates Android scaffolding, builds a debug APK and uploads it as the `telegExMan-debug-apk` artifact (14-day retention).
 - `tool/bootstrap_android.ps1` for generating Android scaffolding and `pubspec.lock` locally on Windows.
 
-No Telegram behavior, financial data model, database, or speculative feature scaffolding has been added yet.
+Initial Telegram authentication implementation is in progress. It initializes TDLib on demand, stores its database encryption key in Android secure storage, and supports phone, login code and two-step password. Registration/email/QR flows and ledger setup remain outstanding.
 
 ## Environment and validation notes
 
@@ -127,6 +128,13 @@ The selected `handy_tdlib` package is Android-only. Its published documentation 
 - Keep this file current after every meaningful development step.
 - Keep commits small and buildable; work on `dev`, merge tested work into `main`.
 
+## Telegram authentication implementation
+
+- TDLib API binding follows the initialization and receive-isolate pattern inspected in Telegrive.
+- Required build configuration: GitHub Actions repository secrets `TELEGRAM_API_ID` and `TELEGRAM_API_HASH`, sourced from https://my.telegram.org/apps. Without them, the app displays setup instructions rather than starting an invalid TDLib session.
+- TDLib database files are stored under app support; the 256-bit database encryption key is stored with Android secure storage.
+- Phone number, verification code and two-step password are supported. Registration, email/QR alternatives, logout and real-account verification remain outstanding.
+
 ## Live development tracking
 
 - Detailed phase-by-phase execution checklist: [DEVELOPMENT_PLAN.md](./DEVELOPMENT_PLAN.md).
@@ -135,5 +143,5 @@ The selected `handy_tdlib` package is Android-only. Its published documentation 
 - A task is complete only when the relevant code exists and its required verification has passed. Distinguish automated CI success from emulator/physical-device verification.
 - Current verified baseline: GitHub Actions run [48481798913](https://github.com/thefredyjacob/telegExMan/actions/runs/48481798913) passed Flutter dependency resolution, formatting, analysis, widget tests and Android debug APK build; its APK artifact is available until 2026-12-24.
 - The CI Android project is generated in the workflow workspace. The repository still needs the native `android/` project and `pubspec.lock` committed; device installation/navigation are not yet verified.
-- Current next actions: generate and commit `android/` plus `pubspec.lock`; then change CI to build the committed Android project rather than generating a fresh one; rerun CI and install/test on Android before closing Phases 0 and 1.
+- Current next actions: configure the two Telegram API repository secrets, verify TDLib startup and a real sign-in on Android, then add remaining authorization alternatives and ledger-channel discovery. Android scaffolding and APK generation stay in GitHub Actions; no local Windows machine is required.
 - Never infer current branch HEAD from an old status note. Record a commit SHA only after checking the branch or a fresh commit result.

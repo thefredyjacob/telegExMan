@@ -17,5 +17,11 @@ void main() {
     await tester.tap(find.text('Accounts'));
     await tester.pumpAndSettle();
     expect(find.text('Your accounts will appear here.'), findsOneWidget);
+
+    await tester.tap(find.text('Home'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Connect Telegram'));
+    await tester.pumpAndSettle();
+    expect(find.text('Telegram account'), findsOneWidget);
   });
 }

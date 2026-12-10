@@ -46,12 +46,20 @@
 
 ## Phase 2 — Telegram integration
 
-- [ ] Inspect Telegrive's TDLib initialization, authorization lifecycle, channel creation and discovery implementation.
-- [ ] Implement TDLib client initialization and authorization-state flow.
-- [ ] Verify Telegram session persistence and secure credential handling.
+- [x] Inspect Telegrive's TDLib initialization, authorization lifecycle and secure database-key handling.
+- [~] Implement TDLib initialization, background receive loop, parameter setup and phone/code/password authorization UI.
+- [~] Store the TDLib database encryption key in Android secure storage; verify persistence with a real-device sign-in and restart.
 - [ ] Create or discover exactly one valid private ledger channel per ledger.
 - [ ] Implement and validate the pinned ledger identity message.
 - [ ] Test channel rename, archive and identity-message discovery/recovery.
+
+### Telegram authentication implementation status
+
+- TDLib initialization and background receive loop follow the inspected Telegrive pattern.
+- TDLib database key is generated once and stored in Android secure storage; encrypted database/files are stored under app support.
+- Phone number, verification code and two-step password screens are implemented.
+- API credentials are build-time defines passed from Actions secrets when configured; never commit them.
+- Not yet verified against a live Telegram account. Registration, email and QR alternatives remain outstanding.
 
 ## Phase 3 — Financial domain and message protocol
 
@@ -106,7 +114,7 @@
 
 ## Current actual state
 
-The repository is at the Flutter application foundation stage. The current code includes the app shell, Home/Transactions/Accounts navigation, light/dark theme, a navigation smoke test, Flutter CI and Android debug APK CI. No Telegram authorization/channel behavior, financial domain, Drift database, transaction CRUD, synchronization or offline outbox has been implemented yet.
+The repository has a Flutter foundation plus an initial Telegram authentication implementation. It includes Home/Transactions/Accounts navigation, a Connect Telegram screen, TDLib initialization and receive isolate, encrypted TDLib database setup, and phone/code/two-step-password sign-in. Ledger channels, financial domain, Drift index, CRUD, sync and offline outbox remain unimplemented.
 
 ### Verified validation
 
@@ -119,13 +127,11 @@ The repository is at the Flutter application foundation stage. The current code 
 
 ### Immediate next actions
 
-1. Run `tool/bootstrap_android.ps1` on Windows to generate the native Android project and lockfile locally.
-2. Review and commit `android/` and `pubspec.lock` to `dev`.
-3. Update `.github/workflows/flutter.yml` to build the committed Android project directly (remove the CI scaffolding-generation step once the native project is committed).
-4. Run CI against the committed native project.
-5. Install the debug APK on an Android device and verify launch/navigation.
-6. Close Phase 0 and Phase 1 only after their remaining exit criteria are verified.
-7. Begin Phase 2 by inspecting Telegrive's actual TDLib flow before writing integration code.
+1. Add `TELEGRAM_API_ID` and `TELEGRAM_API_HASH` as repository Actions secrets from my.telegram.org/apps.
+2. Run CI and fix any compile, lint or test failures.
+3. Install the debug APK on Android and verify native TDLib startup, phone/code/2FA login and session restoration.
+4. Add registration/email/QR auth states as needed, then implement private ledger-channel discovery and creation.
+5. Keep Android scaffolding and APK generation in GitHub Actions; no local Windows environment is assumed.
 
 ## Update protocol
 
