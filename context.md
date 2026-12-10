@@ -95,7 +95,7 @@ No Telegram behavior, financial data model, database, or speculative feature sca
 
 ## Environment and validation notes
 
-CI confirmed `flutter pub get` succeeds. Initial format check exposed formatting changes in `lib/app.dart` and `test/app_test.dart`; canonical formatter output was captured from CI. Flutter 3.50.2 deprecates `package:flutter/material.dart` in favor of `package:material_ui/material_ui.dart`; app imports were updated. Analyzer also found one unused test import, removed. The formatter, analyzer and widget test must pass on the next CI run. Native platform generation and device builds remain pending.
+CI confirmed `flutter pub get` succeeds. Initial format check exposed formatting changes in `lib/app.dart` and `test/app_test.dart`; canonical formatter output was captured from CI. Flutter 3.50.2 deprecates `package:flutter/material.dart` in favor of `package:material_ui/material_ui.dart`; app imports were updated and `material_ui` is declared directly. Analyzer also found one unused test import, removed. The formatter, analyzer and widget test must pass on the next CI run. Native platform generation and device builds remain pending.
 
 ## Working rules
 
