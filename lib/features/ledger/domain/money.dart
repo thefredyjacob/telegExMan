@@ -98,7 +98,10 @@ final class Money implements Comparable<Money> {
 
   String toDecimalString() {
     final negative = minorUnits < 0;
-    final digits = BigInt.from(minorUnits).abs().toString().padLeft(scale + 1, '0');
+    final digits = BigInt.from(minorUnits)
+        .abs()
+        .toString()
+        .padLeft(scale + 1, '0');
     if (scale == 0) return '${negative ? '-' : ''}$digits';
     final split = digits.length - scale;
     return '${negative ? '-' : ''}${digits.substring(0, split)}.'
@@ -116,7 +119,11 @@ final class Money implements Comparable<Money> {
 
   static void _validateCurrency(String code, int scale) {
     if (!RegExp(r'^[A-Z]{3}$').hasMatch(code)) {
-      throw ArgumentError.value(code, 'currencyCode', 'Use a 3-letter uppercase code.');
+      throw ArgumentError.value(
+        code,
+        'currencyCode',
+        'Use a 3-letter uppercase code.',
+      );
     }
     if (scale < 0 || scale > 6) {
       throw ArgumentError.value(scale, 'scale', 'Must be between 0 and 6.');

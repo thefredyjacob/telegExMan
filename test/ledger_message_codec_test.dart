@@ -35,34 +35,30 @@ void main() {
         updatedAtMs: original.updatedAtMs,
         extra: const {
           'futureFlag': true,
-          'futurePayload': {'revision': 7, 'labels': ['a', 'b']},
+          'futurePayload': {
+            'revision': 7,
+            'labels': ['a', 'b'],
+          },
         },
       );
 
       final firstEncoding = codec.encode(withFutureField);
       final decoded = codec.decode(firstEncoding);
       expect(decoded.extra['futureFlag'], isTrue);
-      expect(
-        (decoded.extra['futurePayload'] as Map)['revision'],
-        7,
-      );
+      expect((decoded.extra['futurePayload'] as Map)['revision'], 7);
       expect(codec.encode(decoded), firstEncoding);
     });
 
     test('rejects unsupported format versions', () {
-      expect(
-        () => codec.decode('TGEX/2\n{}'),
-        throwsFormatException,
-      );
+      expect(() => codec.decode('TGEX/2\n{}'), throwsFormatException);
     });
 
     test('rejects malformed JSON and unknown record kinds', () {
+      expect(() => codec.decode('TGEX/1\nnot-json'), throwsFormatException);
       expect(
-        () => codec.decode('TGEX/1\nnot-json'),
-        throwsFormatException,
-      );
-      expect(
-        () => codec.decode('TGEX/1\n{"type":"future","id":"x","createdAtMs":1,"updatedAtMs":1}'),
+        () => codec.decode(
+          'TGEX/1\n{"type":"future","id":"x","createdAtMs":1,"updatedAtMs":1}',
+        ),
         throwsFormatException,
       );
     });

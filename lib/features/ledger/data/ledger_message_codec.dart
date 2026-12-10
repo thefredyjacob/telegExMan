@@ -90,7 +90,9 @@ final class LedgerMessageCodec {
     final extraKeys = record.extra.keys.toList()..sort();
     for (final key in extraKeys) {
       if (_knownKeys.contains(key) || key == 'extra') {
-        throw ArgumentError('Extra metadata cannot replace reserved field "$key".');
+        throw ArgumentError(
+          'Extra metadata cannot replace reserved field "$key".',
+        );
       }
       data[key] = _sortJson(record.extra[key]);
     }
@@ -101,7 +103,9 @@ final class LedgerMessageCodec {
     if (!message.startsWith(_prefix)) {
       final version = RegExp(r'^TGEX/(\d+)\n').firstMatch(message);
       if (version != null) {
-        throw FormatException('Unsupported ledger message version ${version.group(1)}.');
+        throw FormatException(
+          'Unsupported ledger message version ${version.group(1)}.',
+        );
       }
       throw const FormatException('Not a telegExMan ledger message.');
     }
@@ -212,10 +216,10 @@ final class LedgerMessageCodec {
   }
 
   static Map<String, Object?> _moneyToJson(Money money) => {
-        'minorUnits': money.minorUnits,
-        'currencyCode': money.currencyCode,
-        'scale': money.scale,
-      };
+    'minorUnits': money.minorUnits,
+    'currencyCode': money.currencyCode,
+    'scale': money.scale,
+  };
 
   static Money _moneyFromJson(Object? value) {
     if (value is! Map<String, dynamic>) {
@@ -230,29 +234,30 @@ final class LedgerMessageCodec {
 
   static String _string(Map<String, dynamic> data, String key) {
     final value = data[key];
-    if (value is! String) throw FormatException('Field "$key" must be a string.');
+    if (value is! String)
+      throw FormatException('Field "$key" must be a string.');
     return value;
   }
 
   static int _integer(Map<String, dynamic> data, String key) {
     final value = data[key];
-    if (value is! int) throw FormatException('Field "$key" must be an integer.');
+    if (value is! int)
+      throw FormatException('Field "$key" must be an integer.');
     return value;
   }
 
   static bool? _optionalBool(Map<String, dynamic> data, String key) {
     final value = data[key];
     if (value == null) return null;
-    if (value is! bool) throw FormatException('Field "$key" must be a boolean.');
+    if (value is! bool)
+      throw FormatException('Field "$key" must be a boolean.');
     return value;
   }
 
   static Object? _sortJson(Object? value) {
     if (value is Map) {
       final keys = value.keys.map((key) => key.toString()).toList()..sort();
-      return {
-        for (final key in keys) key: _sortJson(value[key]),
-      };
+      return {for (final key in keys) key: _sortJson(value[key])};
     }
     if (value is List) return value.map(_sortJson).toList();
     return value;

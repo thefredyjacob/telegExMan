@@ -15,13 +15,19 @@ void main() {
 
     test('handles negative values and zero-scale currencies', () {
       expect(
-        Money.parse(decimal: '-12.3', currencyCode: 'USD', scale: 2)
-            .toDecimalString(),
+        Money.parse(
+          decimal: '-12.3',
+          currencyCode: 'USD',
+          scale: 2,
+        ).toDecimalString(),
         '-12.30',
       );
       expect(
-        Money.parse(decimal: '125', currencyCode: 'JPY', scale: 0)
-            .toDecimalString(),
+        Money.parse(
+          decimal: '125',
+          currencyCode: 'JPY',
+          scale: 0,
+        ).toDecimalString(),
         '125',
       );
     });
@@ -40,11 +46,9 @@ void main() {
       expect((a + b).minorUnits, 125);
       expect((a - b).minorUnits, 75);
       expect(
-        () => a + Money.fromMinorUnits(
-          minorUnits: 1,
-          currencyCode: 'USD',
-          scale: 2,
-        ),
+        () =>
+            a +
+            Money.fromMinorUnits(minorUnits: 1, currencyCode: 'USD', scale: 2),
         throwsArgumentError,
       );
     });
@@ -55,11 +59,8 @@ void main() {
         throwsFormatException,
       );
       expect(
-        () => Money.fromMinorUnits(
-          minorUnits: 1,
-          currencyCode: 'aed',
-          scale: 2,
-        ),
+        () =>
+            Money.fromMinorUnits(minorUnits: 1, currencyCode: 'aed', scale: 2),
         throwsArgumentError,
       );
     });
