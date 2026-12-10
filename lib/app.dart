@@ -1,13 +1,11 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 
 final _router = GoRouter(
   routes: [
     ShellRoute(
-      builder: (context, state, child) => _AppShell(
-            location: state.uri.path,
-            child: child,
-          ),
+      builder: (context, state, child) =>
+          _AppShell(location: state.uri.path, child: child),
       routes: [
         GoRoute(
           path: '/',
@@ -128,10 +126,7 @@ class _Page extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(title: Text(title)),
       body: Center(
-        child: Text(
-          message,
-          style: Theme.of(context).textTheme.bodyLarge,
-        ),
+        child: Text(message, style: Theme.of(context).textTheme.bodyLarge),
       ),
     );
   }

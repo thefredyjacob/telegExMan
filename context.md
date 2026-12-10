@@ -46,7 +46,7 @@ Use versions compatible with the Telegrive reference where applicable. Do not ad
 - [x] Add Flutter/Dart ignore rules.
 - [ ] Generate native platform scaffolding with Flutter SDK (Android and iOS first).
 - [ ] Resolve dependencies with the target Flutter/Dart SDK.
-- [ ] Run `dart format`, `flutter analyze` and `flutter test`.
+- [ ] Run `dart format`, `flutter analyze` and `flutter test` (formatter passed in CI; analyzer fixes committed, test pending).
 - [ ] Confirm minimum supported OS versions and TDLib native binary availability.
 
 **Exit criteria:** reproducible Flutter environment; dependency resolution, analysis and tests pass on a real Flutter SDK.
@@ -87,7 +87,7 @@ The first foundation commit adds:
 - `pubspec.yaml` with Flutter, Riverpod, GoRouter and the Telegrive-compatible `handy_tdlib` version.
 - `analysis_options.yaml` and `.gitignore`.
 - `lib/main.dart` with ProviderScope.
-- `lib/app.dart` with a minimal three-destination app shell and light/dark themes.
+- `lib/app.dart` with a minimal three-destination app shell and light/dark themes, using `material_ui` (Flutter 3.50+).
 - `test/app_test.dart` covering navigation between all three destinations.
 - `.github/workflows/flutter.yml` running dependency resolution, formatting, analysis and tests on pushes/PRs to `dev` and `main`.
 
@@ -95,7 +95,7 @@ No Telegram behavior, financial data model, database, or speculative feature sca
 
 ## Environment and validation notes
 
-The current coding execution environment does not have the Flutter or Dart CLI installed. Native platform generation, local dependency resolution, formatting, analysis, tests and device builds have not yet been run. GitHub Actions is configured to run dependency resolution, formatting, analysis and tests, but its result must be checked before claiming validation.
+CI confirmed `flutter pub get` succeeds. Initial format check exposed formatting changes in `lib/app.dart` and `test/app_test.dart`; canonical formatter output was captured from CI. Flutter 3.50.2 deprecates `package:flutter/material.dart` in favor of `package:material_ui/material_ui.dart`; app imports were updated. Analyzer also found one unused test import, removed. The formatter, analyzer and widget test must pass on the next CI run. Native platform generation and device builds remain pending.
 
 ## Working rules
 
