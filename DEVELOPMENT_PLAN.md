@@ -5,7 +5,7 @@
 **Repository:** https://github.com/thefredyjacob/telegExMan  
 **Branch:** `dev`  
 **Last reconciled:** 2026-12-10  
-**Current verified baseline:** Android debug build and Flutter checks passed in GitHub Actions run [48477489194](https://github.com/thefredyjacob/telegExMan/actions/runs/48477489194), associated with commit [4c8532a](https://github.com/thefredyjacob/telegExMan/commit/4c8532abd64399964ebbcc50a90474118ea2776f).
+**Current verified baseline:** Flutter checks and Android debug build passed in latest run [48481798913](https://github.com/thefredyjacob/telegExMan/actions/runs/48481798913), on commit [1f677a7](https://github.com/thefredyjacob/telegExMan/commit/1f677a7558fe72b305fd2e586eada81eb9cff1a3).
 
 ## Status legend
 
@@ -110,12 +110,12 @@ The repository is at the Flutter application foundation stage. The current code 
 
 ### Verified validation
 
-- GitHub Actions run [48477489194](https://github.com/thefredyjacob/telegExMan/actions/runs/48477489194) completed successfully.
+- Latest GitHub Actions run [48481798913](https://github.com/thefredyjacob/telegExMan/actions/runs/48481798913) completed successfully; both jobs passed.
 - The run passed dependency resolution, Dart formatting, Flutter analysis and widget tests.
 - The Android CI job generated Android scaffolding in its CI workspace and built a debug APK.
-- The generated APK is available from the run's Artifacts section as `telegExMan-debug-apk`, with 14-day retention.
+- The generated APK is available from the run's Artifacts section as `telegExMan-debug-apk` (about 104 MiB), expiring 2026-12-24.
 - This does **not** prove that the APK has been installed or tested on a physical device.
-- The CI-generated `android/` directory is not yet committed, and `pubspec.lock` is not yet committed.
+- The CI-generated `android/` directory is not yet committed, and `pubspec.lock` is not yet committed. The current successful build still generates Android scaffolding inside CI.
 
 ### Immediate next actions
 
