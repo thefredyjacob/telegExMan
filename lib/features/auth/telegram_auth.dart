@@ -61,10 +61,12 @@ class TelegramAuthService {
 
   Future<void> _start() async {
     if (_apiId <= 0 || _apiHash.isEmpty) {
-      _setSnapshot(_snapshot.copyWith(
-        starting: false,
-        error: 'Telegram API credentials are missing. Add TELEGRAM_API_ID and TELEGRAM_API_HASH as GitHub Actions repository secrets, then rebuild. Get them from my.telegram.org/apps.',
-      ));
+      _setSnapshot(
+        _snapshot.copyWith(
+          starting: false,
+          error: 'Telegram API credentials are missing. Add TELEGRAM_API_ID and TELEGRAM_API_HASH as GitHub Actions repository secrets, then rebuild. Get them from my.telegram.org/apps.',
+        ),
+      );
       return;
     }
 
@@ -95,10 +97,12 @@ class TelegramAuthService {
       }
       _sendQuietly(const td.GetOption(name: 'version'));
     } catch (error) {
-      _setSnapshot(_snapshot.copyWith(
-        starting: false,
-        error: 'Could not start Telegram: $error',
-      ));
+      _setSnapshot(
+        _snapshot.copyWith(
+          starting: false,
+          error: 'Could not start Telegram: $error',
+        ),
+      );
     }
   }
 
@@ -146,10 +150,12 @@ class TelegramAuthService {
   }
 
   void _onAuthorizationState(td.AuthorizationState state) {
-    _setSnapshot(TelegramAuthSnapshot(
-      authorizationState: state,
-      starting: state is td.AuthorizationStateWaitTdlibParameters,
-    ));
+    _setSnapshot(
+      TelegramAuthSnapshot(
+        authorizationState: state,
+        starting: state is td.AuthorizationStateWaitTdlibParameters,
+      ),
+    );
     if (state is td.AuthorizationStateWaitTdlibParameters) {
       unawaited(_configureTdlib());
     }
@@ -171,27 +177,31 @@ class TelegramAuthService {
         await _storage.write(key: _databaseKeyName, value: key);
       }
 
-      await _send<td.Ok>(td.SetTdlibParameters(
-        useTestDc: false,
-        databaseDirectory: database.path,
-        filesDirectory: files.path,
-        databaseEncryptionKey: key,
-        useFileDatabase: true,
-        useChatInfoDatabase: true,
-        useMessageDatabase: true,
-        useSecretChats: false,
-        apiId: _apiId,
-        apiHash: _apiHash,
-        systemLanguageCode: Platform.localeName.split(RegExp(r'[_.-]')).first,
-        deviceModel: 'Android',
-        systemVersion: Platform.operatingSystemVersion,
-        applicationVersion: '0.1.0',
-      ));
+      await _send<td.Ok>(
+        td.SetTdlibParameters(
+          useTestDc: false,
+          databaseDirectory: database.path,
+          filesDirectory: files.path,
+          databaseEncryptionKey: key,
+          useFileDatabase: true,
+          useChatInfoDatabase: true,
+          useMessageDatabase: true,
+          useSecretChats: false,
+          apiId: _apiId,
+          apiHash: _apiHash,
+          systemLanguageCode: Platform.localeName.split(RegExp(r'[_.-]')).first,
+          deviceModel: 'Android',
+          systemVersion: Platform.operatingSystemVersion,
+          applicationVersion: '0.1.0',
+        ),
+      );
     } catch (error) {
-      _setSnapshot(_snapshot.copyWith(
-        starting: false,
-        error: 'Telegram setup failed: $error',
-      ));
+      _setSnapshot(
+        _snapshot.copyWith(
+          starting: false,
+          error: 'Telegram setup failed: $error',
+        ),
+      );
     }
   }
 
@@ -210,27 +220,36 @@ class TelegramAuthService {
   }
 
   void _sendQuietly(td.TdFunction function) {
-    unawaited(_send<td.TdObject>(function).then<void>((_) {}, onError: (Object error) {
-      _setSnapshot(_snapshot.copyWith(
-        starting: false,
-        error: 'Telegram request failed: $error',
-      ));
-    }));
+    unawaited(
+      _send<td.TdObject>(function).then<void>(
+        (_) {},
+        onError: (Object error) {
+          _setSnapshot(
+            _snapshot.copyWith(
+              starting: false,
+              error: 'Telegram request failed: $error',
+            ),
+          );
+        },
+      ),
+    );
   }
 
   Future<void> submitPhone(String phone) async {
     final normalized = phone.replaceAll(RegExp(r'[^\d+]'), '');
-    await _send<td.Ok>(td.SetAuthenticationPhoneNumber(
-      phoneNumber: normalized,
-      settings: const td.PhoneNumberAuthenticationSettings(
-        allowFlashCall: false,
-        allowMissedCall: false,
-        isCurrentPhoneNumber: false,
-        hasUnknownPhoneNumber: false,
-        allowSmsRetrieverApi: false,
-        authenticationTokens: [],
+    await _send<td.Ok>(
+      td.SetAuthenticationPhoneNumber(
+        phoneNumber: normalized,
+        settings: const td.PhoneNumberAuthenticationSettings(
+          allowFlashCall: false,
+          allowMissedCall: false,
+          isCurrentPhoneNumber: false,
+          hasUnknownPhoneNumber: false,
+          allowSmsRetrieverApi: false,
+          authenticationTokens: [],
+        ),
       ),
-    ));
+    );
     _clearError();
   }
 
@@ -255,7 +274,10 @@ class TelegramAuthService {
     final clientId = _clientId;
     if (clientId != null) {
       try {
-        TdPlugin.instance.tdSend(clientId, jsonEncode(const td.Close().toJson()));
+        TdPlugin.instance.tdSend(
+          clientId,
+          jsonEncode(const td.Close().toJson()),
+        );
       } catch (_) {
         // Native process teardown closes the client if TDLib is unavailable.
       }
@@ -279,7 +301,9 @@ final telegramAuthServiceProvider = Provider<TelegramAuthService>((ref) {
   return service;
 });
 
-final telegramAuthSnapshotProvider = StreamProvider<TelegramAuthSnapshot>((ref) {
+final telegramAuthSnapshotProvider = StreamProvider<TelegramAuthSnapshot>((
+  ref,
+) {
   return ref.watch(telegramAuthServiceProvider).snapshots;
 });
 
@@ -287,7 +311,8 @@ class ConnectTelegramScreen extends ConsumerStatefulWidget {
   const ConnectTelegramScreen({super.key});
 
   @override
-  ConsumerState<ConnectTelegramScreen> createState() => _ConnectTelegramScreenState();
+  ConsumerState<ConnectTelegramScreen> createState() =>
+      _ConnectTelegramScreenState();
 }
 
 class _ConnectTelegramScreenState extends ConsumerState<ConnectTelegramScreen> {
@@ -351,15 +376,19 @@ class _ConnectTelegramScreenState extends ConsumerState<ConnectTelegramScreen> {
       _ => 'Connect Telegram',
     };
     final prompt = switch (state) {
-      td.AuthorizationStateWaitPhoneNumber() => 'Enter your phone number with country code.',
+      td.AuthorizationStateWaitPhoneNumber() =>
+        'Enter your phone number with country code.',
       td.AuthorizationStateWaitCode() => 'Enter the code Telegram sent you.',
-      td.AuthorizationStateWaitPassword() => 'Enter your Telegram two-step verification password.',
+      td.AuthorizationStateWaitPassword() =>
+        'Enter your Telegram two-step verification password.',
       td.AuthorizationStateReady() => 'Your Telegram account is connected.',
-      td.AuthorizationStateWaitTdlibParameters() => 'Preparing your encrypted local Telegram session…',
+      td.AuthorizationStateWaitTdlibParameters() =>
+        'Preparing your encrypted local Telegram session…',
       td.AuthorizationStateWaitRegistration() => 'This number is not registered. Complete registration in an official Telegram app first.',
       _ => 'Preparing a secure connection to Telegram…',
     };
-    final needsInput = state is td.AuthorizationStateWaitPhoneNumber ||
+    final needsInput =
+        state is td.AuthorizationStateWaitPhoneNumber ||
         state is td.AuthorizationStateWaitCode ||
         state is td.AuthorizationStateWaitPassword;
 
@@ -375,21 +404,37 @@ class _ConnectTelegramScreenState extends ConsumerState<ConnectTelegramScreen> {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 Icon(
-                  state is td.AuthorizationStateReady ? Icons.verified_user : Icons.send_outlined,
+                  state is td.AuthorizationStateReady
+                      ? Icons.verified_user
+                      : Icons.send_outlined,
                   size: 56,
                   color: Theme.of(context).colorScheme.primary,
                 ),
                 const SizedBox(height: 20),
-                Text(title, style: Theme.of(context).textTheme.headlineSmall, textAlign: TextAlign.center),
+                Text(
+                  title,
+                  style: Theme.of(context).textTheme.headlineSmall,
+                  textAlign: TextAlign.center,
+                ),
                 const SizedBox(height: 12),
                 Text(prompt, textAlign: TextAlign.center),
                 if (snapshot?.error case final error?) ...[
                   const SizedBox(height: 16),
-                  Text(error, style: TextStyle(color: Theme.of(context).colorScheme.error)),
+                  Text(
+                    error,
+                    style: TextStyle(
+                      color: Theme.of(context).colorScheme.error,
+                    ),
+                  ),
                 ],
                 if (_actionError case final error?) ...[
                   const SizedBox(height: 12),
-                  Text(error, style: TextStyle(color: Theme.of(context).colorScheme.error)),
+                  Text(
+                    error,
+                    style: TextStyle(
+                      color: Theme.of(context).colorScheme.error,
+                    ),
+                  ),
                 ],
                 if (needsInput) ...[
                   const SizedBox(height: 24),
@@ -397,11 +442,15 @@ class _ConnectTelegramScreenState extends ConsumerState<ConnectTelegramScreen> {
                     controller: _input,
                     autofocus: true,
                     obscureText: state is td.AuthorizationStateWaitPassword,
-                    keyboardType: state is td.AuthorizationStateWaitPhoneNumber ? TextInputType.phone : TextInputType.text,
+                    keyboardType: state is td.AuthorizationStateWaitPhoneNumber
+                        ? TextInputType.phone
+                        : TextInputType.text,
                     decoration: InputDecoration(
                       labelText: state is td.AuthorizationStateWaitPhoneNumber
                           ? 'Phone number'
-                          : state is td.AuthorizationStateWaitCode ? 'Code' : 'Password',
+                          : state is td.AuthorizationStateWaitCode
+                          ? 'Code'
+                          : 'Password',
                       border: const OutlineInputBorder(),
                     ),
                   ),
@@ -409,7 +458,11 @@ class _ConnectTelegramScreenState extends ConsumerState<ConnectTelegramScreen> {
                   FilledButton(
                     onPressed: _busy ? null : () => _submit(snapshot!),
                     child: _busy
-                        ? const SizedBox(width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2))
+                        ? const SizedBox(
+                            width: 20,
+                            height: 20,
+                            child: CircularProgressIndicator(strokeWidth: 2),
+                          )
                         : const Text('Continue'),
                   ),
                 ] else if (state is td.AuthorizationStateReady) ...[
