@@ -5,7 +5,7 @@
 **Repository:** https://github.com/thefredyjacob/telegExMan  
 **Branch:** `dev`  
 **Last reconciled:** 2026-12-10  
-**Current verified baseline:** Flutter checks and Android debug build passed in latest run [48481798913](https://github.com/thefredyjacob/telegExMan/actions/runs/48481798913), on commit [1f677a7](https://github.com/thefredyjacob/telegExMan/commit/1f677a7558fe72b305fd2e586eada81eb9cff1a3).
+**Current verified baseline:** full Flutter checks and Android debug APK build passed in run [48484377277](https://github.com/thefredyjacob/telegExMan/actions/runs/48484377277), on commit `edb8ffc75e68c86c4ccf5ab205abf70252794618`. Final strict CI run [48484837610](https://github.com/thefredyjacob/telegExMan/actions/runs/48484837610) passed formatting, analysis and widget tests; its Android build was still running at last check.
 
 ## Status legend
 
@@ -117,10 +117,9 @@ The repository has a Flutter foundation plus an initial Telegram authentication 
 
 ### Verified validation
 
-- Latest GitHub Actions run [48481798913](https://github.com/thefredyjacob/telegExMan/actions/runs/48481798913) completed successfully; both jobs passed.
-- The run passed dependency resolution, Dart formatting, Flutter analysis and widget tests.
-- The Android CI job generated Android scaffolding in its CI workspace and built a debug APK.
-- The generated APK is available from the run's Artifacts section as `telegExMan-debug-apk`. Authentication build commit [edb8ffc](https://github.com/thefredyjacob/telegExMan/commit/edb8ffc75e68c86c4ccf5ab205abf70252794618) produced a successful debug APK artifact in run [48484377277](https://github.com/thefredyjacob/telegExMan/actions/runs/48484377277), expiring 2026-12-24.
+- GitHub Actions run [48484377277](https://github.com/thefredyjacob/telegExMan/actions/runs/48484377277) completed successfully; both jobs passed dependency resolution, formatting, analysis, tests and Android debug APK build.
+- The run's `telegExMan-debug-apk` artifact was created on commit `edb8ffc75e68c86c4ccf5ab205abf70252794618`; it expires 2026-12-24.
+- Final strict CI run [48484837610](https://github.com/thefredyjacob/telegExMan/actions/runs/48484837610) passed formatting, analysis and widget tests. Its Android build was still running at last check.
 - This does **not** prove that the APK has been installed or tested on a physical device.
 - The CI-generated `android/` directory is intentionally not committed; the workflow generates it on the runner. `pubspec.lock` remains uncommitted and should be captured from CI before dependency versions are treated as frozen.
 
