@@ -109,13 +109,13 @@ No Telegram behavior, financial data model, database, or speculative feature sca
 
 ## Environment and validation notes
 
-GitHub Actions run `48477489194` passed both jobs on commit `4c8532abd64399964ebbcc50a90474118ea2776f`:
+GitHub Actions run `48481798913` passed both jobs on commit `1f677a7558fe72b305fd2e586eada81eb9cff1a3`:
 - dependency resolution, Dart formatting, Flutter analysis and widget tests;
 - Android platform generation with Flutter CLI and `flutter build apk --debug`.
 
 Flutter 3.50.2 deprecates `package:flutter/material.dart` in favor of `package:material_ui/material_ui.dart`; the app uses the direct `material_ui: ^1.13.0` dependency. The unused test import was removed.
 
-The Android build is validated in a generated CI workspace. The debug APK is uploaded as a downloadable workflow artifact named `telegExMan-debug-apk` with 14-day retention. Open the successful Android workflow run, then its Artifacts section to download it. The native `android/` project and `pubspec.lock` are not yet committed. Run `powershell -ExecutionPolicy Bypass -File .\tool\bootstrap_android.ps1` from the repository root on Windows, then review and commit `android/` and `pubspec.lock`. After committing, CI can validate the committed native project directly.
+The Android build is validated in a generated CI workspace. Latest successful run: [48481798913](https://github.com/thefredyjacob/telegExMan/actions/runs/48481798913). Its `telegExMan-debug-apk` artifact (about 104 MiB) is available until 2026-12-24. The build is CI-verified, not device-tested. Open the successful Android workflow run, then its Artifacts section to download it. The native `android/` project and `pubspec.lock` are not yet committed. Run `powershell -ExecutionPolicy Bypass -File .\tool\bootstrap_android.ps1` from the repository root on Windows, then review and commit `android/` and `pubspec.lock`. After committing, CI can validate the committed native project directly.
 
 The selected `handy_tdlib` package is Android-only. Its published documentation identifies Android support and bundled `libtdjson.so`; iOS is not declared. Keep iOS deferred rather than claiming cross-platform support.
 
@@ -133,7 +133,7 @@ The selected `handy_tdlib` package is Android-only. Its published documentation 
 - `context.md` is the concise handoff and architecture/status summary; `DEVELOPMENT_PLAN.md` is the detailed task ledger.
 - Update both documents whenever implementation, architecture, decisions, validation results, blockers or next actions change.
 - A task is complete only when the relevant code exists and its required verification has passed. Distinguish automated CI success from emulator/physical-device verification.
-- Current verified baseline: GitHub Actions run [48477489194](https://github.com/thefredyjacob/telegExMan/actions/runs/48477489194) passed Flutter dependency resolution, formatting, analysis, widget tests and Android debug APK build.
+- Current verified baseline: GitHub Actions run [48481798913](https://github.com/thefredyjacob/telegExMan/actions/runs/48481798913) passed Flutter dependency resolution, formatting, analysis, widget tests and Android debug APK build; its APK artifact is available until 2026-12-24.
 - The CI Android project is generated in the workflow workspace. The repository still needs the native `android/` project and `pubspec.lock` committed; device installation/navigation are not yet verified.
 - Current next actions: generate and commit `android/` plus `pubspec.lock`, rerun CI against committed files, then install/test on Android before closing Phases 0 and 1.
 - Never infer current branch HEAD from an old status note. Record a commit SHA only after checking the branch or a fresh commit result.
